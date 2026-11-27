@@ -1,33 +1,12 @@
-# Python
+﻿.venv/
 __pycache__/
 *.py[cod]
-*.so
-*.egg
-*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 dist/
 build/
-*.log
-
-# Virtual environments
-.venv/
-env/
-venv/
-
-# IDEs
+*.egg-info/
+knowledge_base.py
+.env
 .idea/
-.vscode/
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# Test artifacts
-.coverage
-.tox/
-.pytest_cache/
-htmlcov/
-
-# Packaging
-*.tar.gz
-*.whl
-MANIFEST
