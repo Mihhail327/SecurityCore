@@ -7,6 +7,6 @@ __pycache__/
 dist/
 build/
 *.egg-info/
-knowledge_base.py
+knowledge_base.md
 .env
 .idea/

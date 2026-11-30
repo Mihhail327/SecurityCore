@@ -1,13 +1,32 @@
 [project]
 name = "securitycore"
-version = "0.1.0"
-description = "Add your description here"
+version = "2.0.0"
+description = "Zero-dependency, strictly typed Python SDK for cryptographic hygiene, secret validation, and static AST security analysis (SAST)."
 readme = "README.md"
+license = { text = "MIT" }
 authors = [
-    { name = "Mihhail327", email = "mixa-amr@hotmail.com" }
+    { name = "Mihhail327", email = "mixa-amr@hotmail.com" },
+]
+keywords = ["security", "sast", "ast", "cryptography", "secrets", "validation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+    "Typing :: Typed",
 ]
 requires-python = ">=3.12"
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Mihhail327/SecurityCore"
+Repository = "https://github.com/Mihhail327/SecurityCore"
+Issues = "https://github.com/Mihhail327/SecurityCore/issues"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
@@ -19,3 +38,34 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort (сортировка импортов)
+    "B",    # flake8-bugbear (поиск скрытых багов)
+    "UP",   # pyupgrade (современный синтаксис 3.12+)
+    "RUF",  # специфичные правила Ruff (включая RUF022 для __all__)
+    "S",    # flake8-bandit (проверка безопасности самого SDK)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106"]  # разрешаем assert и тестовые пароли в тестах
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"

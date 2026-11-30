@@ -6,9 +6,9 @@ def mask_secret(secret: str, visible_chars: int = 4, mask_char: str = "*") -> st
     Masks a secret string, leaving only the last `visible_chars` characters visible.
 
     Args:
-        secret (str): The secret string to be masked.
-        visible_chars (int): The number of characters to leave visible at the end of the string.
-        mask_char (str): The character used for masking.
+        secret: The secret string to be masked.
+        visible_chars: Number of trailing characters to leave visible.
+        mask_char: Single character used for masking.
     """
     if visible_chars < 0:
         raise ValidationError("visible_chars must be a non-negative integer.")

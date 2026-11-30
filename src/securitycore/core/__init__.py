@@ -9,5 +9,5 @@ __all__ = [
     "ValidationResult",
     "constant_time_compare",
     "generate_token",
-    "mask_secret"
+    "mask_secret",
 ]
