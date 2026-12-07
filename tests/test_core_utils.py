@@ -1,7 +1,6 @@
 import pytest
 
-from securitycore.core.exceptions import ValidationError
-from securitycore.core.utils import mask_secret
+from securitycore.core import ValidationError, mask_secret
 
 
 def test_mask_secret_default() -> None:
@@ -21,10 +20,31 @@ def test_mask_secret_invalid_visible_chars() -> None:
         mask_secret("my_secret", visible_chars=-1)
 
 
+def test_mask_secret_bool_visible_chars_raises() -> None:
+    with pytest.raises(ValidationError):
+        mask_secret("my_secret", visible_chars=True)
+
+    with pytest.raises(ValidationError):
+        mask_secret("my_secret", visible_chars=False)
+
+
 def test_mask_secret_invalid_mask_char() -> None:
     with pytest.raises(ValidationError):
         mask_secret("my_secret", mask_char="**")
 
 
+def test_mask_secret_empty_mask_char_raises() -> None:
+    with pytest.raises(ValidationError):
+        mask_secret("my_secret", mask_char="")
+
+
 def test_mask_secret_short_string() -> None:
     assert mask_secret("123", visible_chars=4) == "***"
+
+
+def test_mask_secret_exact_length_boundary() -> None:
+    assert mask_secret("1234", visible_chars=4) == "****"
+
+
+def test_mask_secret_empty_string() -> None:
+    assert mask_secret("") == ""
