@@ -3,15 +3,14 @@ name = "securitycore"
 version = "2.0.0"
 description = "Zero-dependency, strictly typed Python SDK for cryptographic hygiene, secret validation, and static AST security analysis (SAST)."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
 authors = [
-    { name = "Mihhail327", email = "mixa-amr@hotmail.com" },
+    { name = "NexO_", email = "mixa-amr@hotmail.com" },
 ]
 keywords = ["security", "sast", "ast", "cryptography", "secrets", "validation"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.12",
@@ -54,6 +53,11 @@ select = [
     "UP",   # pyupgrade (современный синтаксис 3.12+)
     "RUF",  # специфичные правила Ruff (включая RUF022 для __all__)
     "S",    # flake8-bandit (проверка безопасности самого SDK)
+]
+ignore = [
+    "RUF001",  # разрешаем кириллицу в строках
+    "RUF002",  # разрешаем кириллицу в docstrings
+    "RUF003",  # разрешаем кириллицу в комментариях рядом с латиницей
 ]
 
 [tool.ruff.lint.per-file-ignores]
